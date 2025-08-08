@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Dump Vault 🧠</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: #FFF5F2; /* Soft peach background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to the top */
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background decorative spheres */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 163, 128, 0.5), rgba(255, 213, 199, 0.5));
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            top: 5%;
+            left: -100px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            bottom: 5%;
+            right: -150px;
+        }
+        
+        /* Main Container with Glassmorphism Effect */
+        .page-container {
+            width: 100%;
+            max-width: 900px; /* Adjusted max-width for a more focused view */
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(138, 77, 51, 0.15);
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            color: #4B4B4B;
+            margin-bottom: 20px; /* Added margin for spacing */
+        }
+
+        header .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 1.5px solid #4B4B4B;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        
+        header nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #4B4B4B;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #FF6B6B;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            header nav {
+                display: none; /* Can be replaced with hamburger menu logic */
+            }
+        }
+        
+        /* Form Section Styles */
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .form-section p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #ideaForm {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        #ideaForm input, #ideaForm textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        #ideaForm input:focus, #ideaForm textarea:focus {
+            outline: none;
+            border-color: #FF8A8A;
+            box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.3);
+        }
+
+        #ideaForm button {
+            background: linear-gradient(to right, #FF8A8A, #FF6B6B);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            width: 100%; /* Make button full width */
+        }
+
+        #ideaForm button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        /* Ideas Display Section */
+        #ideasContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 20px;
+        }
+        
+        .idea-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(138, 77, 51, 0.1);
+        }
+
+        .idea-card h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .idea-card p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            flex-grow: 1; /* Allow description to fill space */
+        }
+
+        .idea-card .category {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .idea-card .date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: auto; /* Push date to the bottom */
+            text-align: right;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+      
+        <main>
+            <section class="form-section">
+                <h1> Brain Dump Vault</h1>
+                <p>Capture your fleeting thoughts and brilliant ideas before they vanish. Just type and save!</p>
+                <form id="ideaForm" onsubmit="addIdea(event)">
+                    <input type="text" id="title" placeholder="Idea Title" required>
+                    <input type="text" id="category" placeholder="Category (e.g., Tech, Art)">
+                    <textarea id="description" placeholder="Describe your idea..." rows="4" required></textarea>
+                    <button type="submit">Save Idea</button>
+                </form>
+            </section>
+        </main>
+        
+        <hr style="border: none; height: 1px; background-color: rgba(0,0,0,0.1); margin: 20px;">
+
+        <section id="ideasContainer">
+            <!-- Ideas will be dynamically inserted here by JavaScript -->
+        </section>
+    </div>
+
+    <script>
+        // This apiUrl should point to your Spring Boot backend endpoint
+    const apiUrl = "http://localhost:8080/api/ideas";
+
+
+async function fetchIdeas() {
+    try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const ideas = await response.json();
+        
+        const container = document.getElementById("ideasContainer");
+        container.innerHTML = "";
+
+        ideas.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        ideas.forEach(idea => {
+            const card = document.createElement('div');
+            card.className = 'idea-card';
+            card.innerHTML = `
+                <div class="category">${idea.category || 'General'}</div>
+                <h3>${idea.title}</h3>
+                <p>${idea.description}</p>
+                <div class="date">${new Date(idea.createdAt).toLocaleString()}</div>
+            `;
+            container.appendChild(card);
+        });
+    } catch (error) {
+        console.error("Failed to fetch ideas:", error);
+        const container = document.getElementById("ideasContainer");
+        container.innerHTML = `<p style="color: #D8000C; text-align: center;">Could not load ideas. Is the backend server running at ${apiUrl}?</p>`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", fetchIdeas);
+
+
+        /**
+         * Handles the form submission to add a new idea.
+         * @param {Event} event - The form submission event.
+         */
+        async function addIdea(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const titleInput = document.getElementById("title");
+            const descriptionInput = document.getElementById("description");
+            const categoryInput = document.getElementById("category");
+
+            const newIdea = {
+                title: titleInput.value,
+                description: descriptionInput.value,
+                category: categoryInput.value
+            };
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(newIdea)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                // Clear the form and refresh the list of ideas
+                titleInput.value = "";
+                descriptionInput.value = "";
+                categoryInput.value = "";
+                await fetchIdeas(); // Refresh the list with the new item
+
+            } catch (error) {
+                console.error("Failed to add idea:", error);
+                alert("Error: Could not save the idea. Please check the console for details.");
+            }
+        }
+
+        // Initial load of ideas when the page is ready
+        document.addEventListener('DOMContentLoaded', fetchIdeas);
+    </script>
+</body>
+</html>
